@@ -6,15 +6,10 @@ import * as treinamento from "./treino";
 @Injectable({ providedIn: 'root' })
 export class NpcService {
 
-    private treinar = false
     private redeNeural = new NeuralNetwork()
 
     constructor() {
-        if (this.treinar) {
-            this.redeNeural = treinamento.carregar()
-        } else {
-            this.redeNeural.fromJSON(treino as any)
-        }
+        this.redeNeural.fromJSON(treino as any)
     }
 
     escolherJogada(input: number[]) {

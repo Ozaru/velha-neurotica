@@ -1,9 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { NpcService } from './services/npc.service';
 import { Jogo } from './services/jogo';
+import { MarkdownComponent } from 'ngx-markdown';
 
 @Component({
-  imports: [],
+  imports: [
+    MarkdownComponent,
+  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -32,23 +35,10 @@ export class App {
 
   jogar(index: number) {
     if (this.jogo.jogar(index)) {
-      this.escolher()
+      const tabuleiro = this.obterTabuleiro()
+      const escolha = this.npcService.escolherJogada(tabuleiro)
+      this.jogo.jogar(escolha)
     }
-  }
-
-  escolher() {
-    const tabuleiro = this.obterTabuleiro()
-    const reverter = this.jogo.obterJogadas().length % 2 !== 0
-    const input = !reverter ? tabuleiro : tabuleiro.map(x => {
-      if (x === 1) {
-        return -1
-      } else if (x === -1) {
-        return 1
-      }
-      return 0
-    })
-    const escolha = this.npcService.escolherJogada(input)
-    this.jogo.jogar(escolha)
   }
 
 }

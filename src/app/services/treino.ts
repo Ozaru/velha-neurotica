@@ -1,5 +1,4 @@
 import { NeuralNetwork } from "brain.js"
-import { INeuralNetworkData } from "brain.js/dist/neural-network"
 // import fs from "fs"
 
 const campos = [0, 1, 2, 3, 4, 5, 6, 7, 8]
