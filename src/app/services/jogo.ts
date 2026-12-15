@@ -24,28 +24,16 @@ export class Jogo {
 
     obterVencedor(): 0|1|-1|null {
         const { neutro, ofensor, defensor } = this.obterEstado()
-        if(!neutro.length) {
-            return 0
-        }
         if(this.filtrarSequencias(ofensor).length > 0) {
             return 1
         }
         if(this.filtrarSequencias(defensor).length > 0) {
             return -1
         }
+        if(!neutro.length) {
+            return 0
+        }
         return null
-    }
-
-    obterInput() {
-        const { neutro, ofensor, defensor } = this.obterEstado()
-        const isOfensor = ofensor.length <= defensor.length
-        const aliado = isOfensor ? [...ofensor] : [...defensor]
-        const inimigo = !isOfensor ? [...ofensor] : [...defensor]
-        const input = new Array<number>(9)
-        aliado.forEach(x => input[x] = 1)
-        inimigo.forEach(x => input[x] = -1)
-        neutro.forEach(x => input[x] = 0)
-        return input
     }
 
     obterEstado() {

@@ -1,4 +1,5 @@
 import { NeuralNetwork } from "brain.js"
+import { INeuralNetworkData } from "brain.js/dist/neural-network"
 // import fs from "fs"
 
 const campos = [0, 1, 2, 3, 4, 5, 6, 7, 8]
@@ -156,7 +157,7 @@ function obterDisponiveis(tabuleiro: Tabuleiro): number[] {
     return campos.filter(campo => tabuleiro[campo] === 0)
 }
 
-export function escolherJogada(tabuleiro: Tabuleiro): number {
+export function escolherJogada(tabuleiro: Tabuleiro, rede = redeNeural): number {
     validarTabuleiro(tabuleiro)
     const disponiveis = obterDisponiveis(tabuleiro)
     if (disponiveis.length === 0) {
@@ -166,7 +167,7 @@ export function escolherJogada(tabuleiro: Tabuleiro): number {
         throw new Error("A partida já terminou.")
     }
     const output = Array.from(
-        redeNeural.run(tabuleiro) as Float32Array
+        rede.run(tabuleiro) as Float32Array
     )
     const melhores = obterMelhoresJogadas(tabuleiro)
     return melhores.reduce((melhor, campo) =>
@@ -180,10 +181,5 @@ function validarTabuleiro(tabuleiro: Tabuleiro) {
     }
     if (!tabuleiro.every(valor => [-1, 0, 1].includes(valor))) {
         throw new Error("Os valores devem ser -1, 0 ou 1.")
-    }
-    const aliados = tabuleiro.filter(x => x === 1).length
-    const inimigos = tabuleiro.filter(x => x === -1).length
-    if (aliados !== inimigos && aliados !== inimigos + 1) {
-        throw new Error("Tabuleiro inválido: quantidade de peças inconsistente.")
     }
 }

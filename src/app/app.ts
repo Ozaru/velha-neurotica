@@ -37,7 +37,16 @@ export class App {
   }
 
   escolher() {
-    const input = this.jogo.obterInput()
+    const tabuleiro = this.obterTabuleiro()
+    const reverter = this.jogo.obterJogadas().length % 2 !== 0
+    const input = !reverter ? tabuleiro : tabuleiro.map(x => {
+      if (x === 1) {
+        return -1
+      } else if (x === -1) {
+        return 1
+      }
+      return 0
+    })
     const escolha = this.npcService.escolherJogada(input)
     this.jogo.jogar(escolha)
   }
