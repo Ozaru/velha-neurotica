@@ -20,11 +20,18 @@
       <button class="btn btn-dark" style="width: 400px;" (click)="reset()">Resetar</button>
     </div>
   </div>
-  <hr class="mt-5">
-  <div class="row">
-    <div class="col">
-      <markdown src="assets/introducao.md"></markdown>
+  <div ngbAccordion class="mt-5">
+    <div ngbAccordionItem>
+      <h2 ngbAccordionHeader>
+        <button ngbAccordionButton>Sobre o Projeto</button>
+      </h2>
+      <div ngbAccordionCollapse>
+        <div ngbAccordionBody>
+          <ng-template>
+            <markdown class="markdown-body" src="assets/introducao.md"></markdown>
+          </ng-template>
+        </div>
+      </div>
     </div>
   </div>
-  <hr>
 </div>

@@ -1,6 +1,4 @@
-# <u>Sobre o projeto</u>
-
-## Uma introdução prática às redes neurais artificiais
+# Introdução
 
 O **Velha Neurótica** é um projeto experimental que utiliza o clássico Jogo da Velha como exemplo prático de implementação e treinamento de uma rede neural artificial.
 

@@ -2,10 +2,12 @@ import { Component, inject } from '@angular/core';
 import { NpcService } from './services/npc.service';
 import { JogoService } from './services/jogo.service';
 import { MarkdownComponent } from 'ngx-markdown';
+import { NgbAccordionModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   imports: [
     MarkdownComponent,
+    NgbAccordionModule,
   ],
   selector: 'app-root',
   styleUrl: './app.css',
