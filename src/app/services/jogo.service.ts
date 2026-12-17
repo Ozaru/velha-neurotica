@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 
 /**
- * Represents the current state of the tic‑tac‑toe board.
- * All values are zero‑based indexes (0‑8).
+ * Representa o estado atual do tabuleiro de tic‑tac‑toe.
+ * Todos os valores são índices base‑zero (0‑8).
  */
 export interface GameState {
   neutro: number[];
@@ -11,7 +11,7 @@ export interface GameState {
 }
 
 /**
- * All winning sequences for a 3×3 board.
+ * Todas as sequências vencedoras para um tabuleiro 3×3.
  */
 export const WINNING_SEQUENCES: number[][] = [
   // rows
@@ -31,17 +31,17 @@ export const WINNING_SEQUENCES: number[][] = [
 export class JogoService {
   private jogadas: number[] = [];
 
-  /** Reset the game state. */
+  /** Redefinir o estado do jogo. */
   reset(): void {
     this.jogadas.length = 0;
   }
 
-  /** Return a copy of the moves. */
+  /** Retornar uma cópia das jogadas. */
   getJogadas(): number[] {
     return [...this.jogadas];
   }
 
-  /** Try to play a move at the given index. */
+  /** Tentar jogar em um índice especificado. */
   play(index: number): boolean {
     if (this.getWinner() !== null) {
       return false;
@@ -54,7 +54,7 @@ export class JogoService {
     return true;
   }
 
-  /** Determine the winner: 1 = ofensor, -1 = defensor, 0 = draw, null = ongoing */
+  /** Determinar o vencedor: 1 = ofensivo, -1 = defensivo, 0 = empate, null = em andamento */
   getWinner(): 0 | 1 | -1 | null {
     const { neutro, ofensor, defensor } = this.getState();
     if (this.filterSequences(ofensor).length > 0) {
@@ -69,7 +69,7 @@ export class JogoService {
     return null;
   }
 
-  /** Return the current state of the board. */
+  /** Retornar o estado atual do tabuleiro. */
   getState(): GameState {
     const permitidos = [0, 1, 2, 3, 4, 5, 6, 7, 8];
     const neutro = permitidos.filter((x) => !this.jogadas.includes(x));
@@ -78,7 +78,7 @@ export class JogoService {
     return { neutro, ofensor, defensor };
   }
 
-  /** Return the board as an array of 9 cells: 0 neutral, 1 ofensor, -1 defensor */
+  /** Retornar o tabuleiro como um array de 9 células: 0 neutro, 1 ofensivo, -1 defensivo */
   getBoard(): number[] {
     const { neutro, ofensor, defensor } = this.getState();
     const tabuleiro: number[] = new Array(9).fill(0);

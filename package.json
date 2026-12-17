@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "vitest": "vitest",
     "serve": "npx http-server -a 0.0.0.0 -p 8080 -c-1 dist/velha-neurotica/browser",
     "github-build": "ng build --configuration production --base-href 'https://ozaru.github.io/velha-neurotica/'",
     "github-deploy": "npx angular-cli-ghpages --dir=dist/velha-neurotica/browser --no-silent"

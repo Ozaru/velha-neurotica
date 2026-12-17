@@ -1,37 +1,24 @@
 # Velha Neurotica
 
-Velha Neurotica is a browser‑based **tic‑tac‑toe** game written with **Angular 22**.  The game is intentionally simple but showcases several interesting features:
+Velha Neurotica é um jogo de **tic‑tac‑toe** (Jogo da Velha) baseado em navegador, escrito com **Angular 22**. O jogo é simples, mas demonstra várias funcionalidades interessantes:
 
-* An **AI opponent** built with the [brain.js](https://github.com/brainjs/brain.js) neural‑network library.
-* Unit tests written with **Vitest**.
-* A small deployment pipeline that publishes the application to GitHub Pages.
+* Um **oponente de IA** construído com a biblioteca de redes neurais **brain.js**.
+* Testes unitários escritos com **Vitest**.
+* Um pequeno pipeline de implantação que publica a aplicação no GitHub Pages.
 
-## Table of Contents
+## Pré‑requisitos
 
-- [Prerequisites](#prerequisites)
-- [Getting Started](#getting-started)
-- [Development](#development)
-- [Building](#building)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Project Architecture](#project-architecture)
-- [AI Engine](#ai-engine)
-- [Contributing](#contributing)
-- [License](#license)
+| Ferramenta | Versão mínima | Observações |
+|------------|---------------|-------------|
+| **Node.js** | `>=20.0` | LTS recomendada |
+| **npm** | `>=10.0` | Vem com Node.js 20 |
+| **Angular CLI** | `22.3.0` | Instalada via `npm install -g @angular/cli@22.3.0` |
 
-## Prerequisites
+Se preferir o Yarn, troque os comandos `npm` abaixo pelos equivalentes do `yarn`.
 
-| Tool | Minimum Version | Notes |
-|------|-----------------|-------|
-| **Node.js** | `>=20.0` | LTS recommended |
-| **npm** | `>=10.0` | Comes with Node.js 20 |
-| **Angular CLI** | `22.3.0` | Installed via `npm install -g @angular/cli@22.3.0` |
+## Começando
 
-If you prefer Yarn, replace the `npm` commands below with `yarn` equivalents.
-
-## Getting Started
-
-Clone the repository and install dependencies:
+Clone o repositório e instale as dependências:
 
 ```bash
 git clone https://github.com/ozaru/velha-neurotica.git
@@ -39,127 +26,131 @@ cd velha-neurotica
 npm ci
 ```
 
-Start the local development server:
+Inicie o servidor de desenvolvimento local:
 
 ```bash
 npm start
 ```
 
-The application will be served at <http://localhost:4200>.  It automatically reloads on file changes.
+O aplicativo será servido em <http://localhost:4200>. Ele recarrega automaticamente quando há alterações nos arquivos.
 
-## Development
+## Desenvolvimento
 
-### Angular CLI Commands
+### Comandos do Angular CLI
 
-* `ng serve` – start the dev server.
-* `ng generate component <name>` – scaffold a new component.
-* `ng build` – build the project for production.
-* `ng test` – run unit tests.
-* `ng e2e` – run end‑to‑end tests (no tests are bundled yet).
+* `ng serve` – inicia o servidor de desenvolvimento.
+* `ng generate component <nome>` – cria um novo componente.
+* `ng build` – compila o projeto para produção.
+* `ng test` – executa os testes unitários.
+* `ng e2e` – executa testes de ponta‑a‑ponta (ainda não há testes).
 
-### Code Structure
+### Estrutura do Código
 
 ```
 src/
  ├─ app/
  │   ├─ services/
- │   │   ├─ jogo.ts          ← game logic
- │   │   ├─ npc.service.ts   ← AI wrapper
- │   │   └─ treino.json      ← pre‑trained network weights
- │   ├─ app.ts               ← bootstrap component
- │   ├─ app.html             ← root template
+ │   │   ├─ jogo.ts          ← lógica do jogo
+ │   │   ├─ npc.service.ts   ← wrapper de IA
+ │   │   └─ treino.json      ← pesos do modelo pré‑treinado
+ │   ├─ app.ts               ← componente principal
+ │   ├─ app.html             ← template raiz
  │   └─ ...
  └─ assets/
-	 └─ introducao.md        ← project intro (markdown)
+     └─ introducao.md        ← introdução em Markdown
 ```
 
-The core game state lives in **`jogo.ts`**; it exposes the public API used by the root component.  The AI logic is a thin wrapper around `brain.js`, which loads a pre‑trained model from **`treino.json`**.
+O estado central do jogo está em **`jogo.ts`**; ele expõe a API pública usada pelo componente raiz. A lógica de IA é um wrapper fino sobre `brain.js`, que carrega um modelo pré‑treinado do **`treino.json`**.
 
-## Building
+## Construindo
 
-Build for production:
+Para produção:
 
 ```bash
 npm run build
 ```
 
-The output is placed under `dist/velha-neurotica`.  For a quick preview, you can serve the folder with a static server:
+O resultado fica em `dist/velha-neurotica`. Para uma pré‑visualização rápida, você pode servir a pasta com um servidor estático:
 
 ```bash
 npm run serve
 ```
 
-The `serve` script uses `http-server` to expose the compiled app on port 8080.
+O script `serve` usa `http-server` para expor a aplicação compilada na porta 8080.
 
-## Testing
+## Testes
 
-Unit tests use **Vitest** and are located under `src/app/services/*.spec.ts`.
+Os testes unitários usam **Vitest** e ficam em `src/app/services/*.spec.ts`.
 
-Run the tests once:
+Para rodar os testes uma vez:
 
 ```bash
 npm test
 ```
 
-For a watch mode that re‑runs tests on file changes:
+Para modo observador que re‑executa quando há mudanças:
 
 ```bash
 npm run watch
 ```
 
-> **Tip**: If a test fails, the console output will include a diff and a stack trace.
+> **Dica**: se um teste falhar, o console exibirá a diferença e a pilha de chamadas.
 
-## Deployment
+## Implantação
 
-The project contains a small GitHub‑Actions workflow (not included here) that triggers on `push` to `main` and runs:
+O projeto possui um pequeno workflow de GitHub Actions (não incluído) que dispara em `push` para `main` e executa:
 
-1. `npm ci` to install deps.
-2. `npm run build -- --configuration production` to build.
-3. `npx angular-cli-ghpages --dir=dist/velha-neurotica/browser --no-silent` to publish to `https://ozaru.github.io/velha-neurotica/`.
+1. `npm ci` para instalar dependências.
+2. `npm run build -- --configuration production` para compilar.
+3. `npx angular-cli-ghpages --dir=dist/velha-neurotica/browser --no-silent` para publicar em `https://ozaru.github.io/velha-neurotica/`.
 
-You can deploy manually from the CLI with:
+Você pode implantar manualmente via CLI:
 
 ```bash
 npm run github-deploy
 ```
 
-## Project Architecture
+## Arquitetura do Projeto
 
-* **App Module** – bootstraps `AppComponent` and imports `MarkdownModule` for rendering Markdown.
-* **Game Service** – `Jogo` holds game state and logic.
-* **NPC Service** – Wraps `brain.js` neural network.  It loads the JSON weights at construction time and exposes `escolherJogada`.
-* **UI** – Simple button grid representing the 3×3 board.  The UI updates via Angular change detection.
+* **App Module** – inicializa `AppComponent` e importa `MarkdownModule` para renderizar Markdown.
+* **Game Service** – `Jogo` mantém estado e lógica.
+* **NPC Service** – encapsula a rede neural. Carrega o JSON na construção e expõe `escolherJogada`.
+* **UI** – grid simples de botões representando o tabuleiro 3×3. A UI se atualiza via detecção de mudança Angular.
 
-## AI Engine
+## Motor de IA
 
-The AI model is a small multi‑layer perceptron trained to play tic‑tac‑toe.  The training data is stored in `treino.json`.  The service loads the network once, so the first move is instant.
+O modelo de IA é um perceptron multi‑camada treinado para jogar tic‑tac‑toe. Os dados de treinamento ficam em `treino.json`. O serviço carrega a rede uma vez, então a primeira jogada é instantânea.
 
-You can experiment with training a new model:
+Para experimentar um novo treinamento:
 
 ```bash
 node scripts/train.js
 ```
 
-> **Note**: The training script is not part of the repo; you can add it if you wish.
+> **Observação**: o script de treinamento não está no repositório; você pode adicioná‑lo se desejar.
 
-## Contributing
+## Contribuindo
 
-1. Fork the repo.
-2. Create a feature branch: `git checkout -b feature/foo`.
-3. Run `npm ci` and `npm test` to ensure all tests pass.
-4. Submit a pull request.
+1. Fork o repositório.
+2. Crie um branch de feature: `git checkout -b feature/foo`.
+3. Rode `npm ci` e `npm test` para garantir que todos os testes passam.
+4. Envie um pull request.
 
-### Style
-* Use `npm run lint` (pre‑configured with ESLint + Prettier).
-* All code must compile (`tsc --noEmit`).
+### Estilo
 
-### Tests
-Add unit tests for any new service logic or components.  All tests should pass locally before submitting.
+* Use `npm run lint` (pré‑configurado com ESLint + Prettier).
+* Todo código deve compilar (`tsc --noEmit`).
 
-## License
+### Testes
 
-This project is released under the **MIT License**.
+Adicione testes unitários para qualquer nova lógica de serviço ou componente.
+
+Todos os testes devem passar localmente antes de enviar.
+
+## Licença
+
+Este projeto está licenciado sob a **Licença MIT**.
 
 ---
 
-If you encounter any issues or have questions, feel free to open an issue or reach out via the project's GitHub Discussions.
+Se você encontrar algum problema ou tiver dúvidas, sinta‑se à vontade para abrir uma issue ou entrar em contato nos Discussions do projeto.
