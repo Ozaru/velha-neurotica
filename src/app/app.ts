@@ -30,10 +30,17 @@ export class App {
 
   jogar(index: number) {
     if (this.jogo.play(index)) {
-      const tabuleiro = this.jogo.getBoard();
-      const escolha = this.npcService.escolherJogada(tabuleiro);
+      const input = this.getInput();
+      const escolha = this.npcService.escolherJogada(input);
       this.jogo.play(escolha);
     }
+  }
+
+  private getInput() {
+    if(this.jogo.getJogadas().length % 2 === 0) {
+      return this.jogo.getBoard();
+    }
+    return this.jogo.getBoard().map((x) => x === 1 ? -1 : x === -1 ? 1 : x);
   }
 
 }
