@@ -1,4 +1,4 @@
-# Sobre o projeto
+# <u>Sobre o projeto</u>
 
 ## Uma introdução prática às redes neurais artificiais
 
